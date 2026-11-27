@@ -73,7 +73,7 @@ def home():
         msg = f"បានរក្សាទុកទិន្នន័យរបស់ {student_name} ({student_class}) ចូលក្នុងបញ្ជីរួម និងផ្ទាំង '{pay_month}' រួចរាល់!"
         return redirect(url_for("home", month=pay_month, msg=msg))
 
-    # ទាញទិន្នន័យតាមខែដែលបានជ្រើសរើស ដើម្បីបង្ហាញក្នុងតារាង និងព្រីនរបាយការណ៍ A4
+    # ទាញទិន្នន័យតាមខែដែលបានជ្រើសរើស
     if selected_month == "ALL":
         records = main_sheet.get_all_values()[1:]
         report_title_month = "សរុបទាំងអស់"
@@ -92,7 +92,7 @@ def home():
     sum_cash = 0
     sum_qr = 0
 
-   for idx, row in enumerate(records, start=1):
+    for idx, row in enumerate(records, start=1):
         if len(row) >= 8 and row[2].strip() != "":
             d_val, m_val, n_val, c_val, p_val, f_val, t_val, s_val = row[:8]
             fee_int = int(str(f_val).replace(",", "").strip() or 0)
@@ -252,7 +252,6 @@ def home():
             }}
             .print-only {{ display: none; }}
 
-            /* ការកំណត់សម្រាប់ព្រីនក្រដាស A4 */
             @media print {{
                 @page {{ size: A4 portrait; margin: 12mm; }}
                 body {{ background: white; padding: 0; }}
@@ -265,7 +264,6 @@ def home():
     </head>
     <body>
         <div class="container">
-            <!-- ក្បាលទំព័រផ្លូវការសម្រាប់ព្រីន A4 -->
             <div class="print-only" style="margin-bottom: 15px;">
                 <div style="text-align: center;" class="moul">
                     <div style="font-size: 14px;">ព្រះរាជាណាចក្រកម្ពុជា</div>
@@ -280,7 +278,6 @@ def home():
                 </div>
             </div>
 
-            <!-- ក្បាលទំព័រលើអេក្រង់ Web App -->
             <div class="school-header no-print">
                 <div>
                     <div style="font-size: 13px; color: #5f6368;">ប្រព័ន្ធគ្រប់គ្រងគណនេយ្យ និងចំណូលសិក្សា</div>
@@ -296,7 +293,6 @@ def home():
 
             {alert_box}
 
-            <!-- ទម្រង់បញ្ចូលទិន្នន័យ (លាក់ពេលព្រីន) -->
             <form method="POST" class="no-print">
                 <div class="form-grid">
                     <div>
@@ -332,7 +328,6 @@ def home():
                 </div>
             </form>
 
-            <!-- របារច្រោះតាមខែ និងប៊ូតុងព្រីន A4 (លាក់ពេលព្រីន) -->
             <div class="toolbar no-print">
                 <form method="GET" style="display: flex; align-items: center; gap: 10px;">
                     <label style="margin: 0; white-space: nowrap;">មើលបញ្ជីតាមខែ៖</label>
@@ -345,7 +340,6 @@ def home():
                 </button>
             </div>
 
-            <!-- តារាងបញ្ជីលម្អិតសិស្សបង់ប្រាក់ -->
             <table>
                 <thead>
                     <tr>
@@ -372,7 +366,6 @@ def home():
                 </tfoot>
             </table>
 
-            <!-- សង្ខេបសាច់ប្រាក់ និង QR -->
             <div class="summary-cards">
                 <div class="card">
                     <div style="font-size: 12px; color: #555;">សរុបសាច់ប្រាក់ (Cash)</div>
@@ -392,7 +385,6 @@ def home():
                 </div>
             </div>
 
-            <!-- ហត្ថលេខាផ្លូវការសម្រាប់ព្រីន A4 -->
             <div class="print-only" style="margin-top: 35px;">
                 <div style="display: flex; justify-content: space-between; text-align: center; font-size: 13px;">
                     <div style="width: 45%;">
