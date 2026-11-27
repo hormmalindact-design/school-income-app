@@ -92,22 +92,22 @@ def home():
     sum_cash = 0
     sum_qr = 0
 
-    for idx, row in enumerate(records, start=1):
-        if len(row) >= 8:
+   for idx, row in enumerate(records, start=1):
+        if len(row) >= 8 and row[2].strip() != "":
             d_val, m_val, n_val, c_val, p_val, f_val, t_val, s_val = row[:8]
-            fee_int = int(f_val)
-            t_int = int(t_val)
-            s_int = int(s_val)
+            fee_int = int(str(f_val).replace(",", "").strip() or 0)
+            t_int = int(str(t_val).replace(",", "").strip() or 0)
+            s_int = int(str(s_val).replace(",", "").strip() or 0)
 
             sum_total += fee_int
             sum_teacher += t_int
             sum_school += s_int
-            if p_val == "សាច់ប្រាក់":
+            if p_val.strip() == "សាច់ប្រាក់":
                 sum_cash += fee_int
             else:
                 sum_qr += fee_int
 
-            badge_color = "#137333" if p_val == "សាច់ប្រាក់" else "#1a73e8"
+            badge_color = "#137333" if p_val.strip() == "សាច់ប្រាក់" else "#1a73e8"
             table_rows += f"""
             <tr>
                 <td style="text-align: center;">{idx}</td>
