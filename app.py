@@ -361,7 +361,7 @@ def home():
                     <div style="font-size: 13px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
                 </div>
                 <div style="margin-top: 8px; font-weight: bold; font-size: 13px;">
-                    <div>ការិយាល័យអប់រំ យុវជន និងកីឡា</div>
+                    <div>សាលារៀនជំនាន់ថ្មី</div>
                     <div>សាលាបឋមសិក្សាសម្តេចព្រះរាជអគ្គមហេសី នរោត្តមមុនីនាថសីហនុ</div>
                 </div>
                 <div style="text-align: center; margin-top: 12px;">
